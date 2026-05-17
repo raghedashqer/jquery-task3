@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jquery task2</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <form id="myForm">
+        <input type="text" id="name" placeholder="Enter Name">
+        <br>
+        <input type="email" id="email" placeholder="Enter Email">
+        <br>
+        <button type="submit">Submit</button>
+        <p id="error"></p>
+    </form>
+        
+
+    <script src="jquery/jquery-4.0.0.js"></script>
+
+<script>
+
+    $(document).ready(function(){
+        $("#myForm").submit(function(e){
+            let name = $("#name").val().trim();
+            let email = $("#email").val().trim();
+
+            if(name == "" || email == ""){
+                e.preventDefault();
+                $("#error").text("All fields are required");
+            }
+        });
+    });
+    
+</script>
+
+
+</body>
+</html>
